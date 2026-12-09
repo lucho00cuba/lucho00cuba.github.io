@@ -1,6 +1,6 @@
 # Home Website
 
-![build](https://img.shields.io/github/actions/workflow/status/Lucho00Cuba/lucho00cuba.github.io/deploy.yaml)
+![build](https://img.shields.io/github/actions/workflow/status/lucho00cuba/lucho00cuba.github.io/deploy.yaml)
 ![last commit](https://img.shields.io/github/last-commit/lucho00cuba/lucho00cuba.github.io)
 ![repo size](https://img.shields.io/github/repo-size/lucho00cuba/lucho00cuba.github.io)
 

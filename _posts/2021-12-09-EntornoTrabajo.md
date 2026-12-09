@@ -25,9 +25,9 @@ Rancher fue construido originalmente para trabajar con múltiples orquestadores.
 Rancher Kubernetes Engine (RKE) es una distribución de Kubernetes certificada por la CNCF que se ejecuta completamente dentro de contenedores Docker. Funciona en servidores bare-metal y virtualizados. RKE resuelve el problema de la complejidad de la instalación, un problema común en la comunidad de Kubernetes. Con RKE, la instalación y operación de Kubernetes se simplifica y se automatiza fácilmente, y es completamente independiente del sistema operativo y la plataforma que está ejecutando. Siempre que pueda ejecutar una versión compatible de Docker, puede implementar y ejecutar Kubernetes con RKE
 
 <center>
-    <img src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/env-work/arquitecture.png"/>
+    <img src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/env-work/arquitecture.png"/>
     <br>
-    <img src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/env-work/workloads.png"/>
+    <img src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/env-work/workloads.png"/>
 </center>
 
 ## Pasando a la practica...
@@ -59,10 +59,10 @@ rke up
 ```
 
 <center>
-    <img height="550" width="550" src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/env-work/rke.png"/>
-    <img height="520" width="550" src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/env-work/rkei.png"/>
+    <img height="550" width="550" src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/env-work/rke.png"/>
+    <img height="520" width="550" src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/env-work/rkei.png"/>
     <br>
-    <img src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/env-work/rkeup.png"/>
+    <img src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/env-work/rkeup.png"/>
 </center>
 <br>
 
@@ -73,7 +73,7 @@ alias k="kubectl --kubeconfig kube_config_cluster.yml"
 ```
 <br>
 <center>
-    <img width="700" height="100" src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/env-work/kci.png"/>
+    <img width="700" height="100" src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/env-work/kci.png"/>
 </center>
 <br>
 
@@ -83,8 +83,8 @@ Para el correcto despliegue de muchas aplicaciones requerimos de una identidad c
 
 <br>
 <center>
-    <img height="550" width="580" src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/env-work/cert-manager.png"/>
-    <img height="400" width="700" src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/env-work/cert-manager2.png"/>
+    <img height="550" width="580" src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/env-work/cert-manager.png"/>
+    <img height="400" width="700" src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/env-work/cert-manager2.png"/>
 </center>
 <br>
 
@@ -109,8 +109,8 @@ En la documentacion oficial de Rancher se recomienda el despliegue con helm. Aun
 
 
 <center>
-    <img width="550" heigth="200" src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/env-work/rancher.png"/>
-    <img width="550" heigth="200" src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/env-work/rancher2.png"/>
+    <img width="550" heigth="200" src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/env-work/rancher.png"/>
+    <img width="550" heigth="200" src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/env-work/rancher2.png"/>
 </center>
 <br>
 
@@ -118,9 +118,9 @@ Por ultimo afectamos el /etc/hosts para poder llegar a nuestro dominio de "ranch
 
 <br>
 <center>
-    <img src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/env-work/rancher3.png"/>
+    <img src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/env-work/rancher3.png"/>
     <br>
-    <img src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/env-work/rancher4.png"/>
+    <img src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/env-work/rancher4.png"/>
 </center>
 
 FIN !!

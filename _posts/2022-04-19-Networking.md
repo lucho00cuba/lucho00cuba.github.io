@@ -14,7 +14,7 @@ _Presentacion del laboratorio_
 
 <br>
 <center>
-    <img height="550" width="580" src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/networking/lab.png"/>
+    <img height="550" width="580" src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/networking/lab.png"/>
 </center>
 <br>
 
@@ -78,7 +78,7 @@ export LAN=eth1
 # IMPORTANT: Activate IP-forwarding in the kernel!
 echo "1" > /proc/sys/net/ipv4/ip_forward
 
-# Flush all the rules in nat table and filter 
+# Flush all the rules in nat table and filter
 iptables --flush
 iptables --table nat --flush
 
@@ -177,7 +177,7 @@ apt update
 apt install iptables -y
 
 # Hosts
-export router="10.15.1.1" 
+export router="10.15.1.1"
 export webserver="192.168.0.10"
 
 # Forward
@@ -188,7 +188,7 @@ iptables -t nat -A PREROUTING -p tcp --dport 53 -j DNAT --to-destination $router
 iptables -t nat -A PREROUTING -p udp --dport 53 -j DNAT --to-destination $router:53
 
 # Web Server
-iptables -t nat -A PREROUTING -p tcp --dport 8080 -j DNAT --to-destination $webserver:80 
+iptables -t nat -A PREROUTING -p tcp --dport 8080 -j DNAT --to-destination $webserver:80
 iptables -t nat -A POSTROUTING -j MASQUERADE
 ```
 

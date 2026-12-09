@@ -22,9 +22,9 @@ _Un Service Mesh, normalmente usa un tipo de proxy conocido como Sidecar. Un “
 
 ### Software Lider
 
-Linkerd e Istio son mallas de servicio muy poderosas y realmente depende de sus requisitos en cuanto a cuál debe usar. Si desea algo para resolver sus problemas de malla de servicios y desea que su plano de datos sea muy rápido, requiera menos recursos y sea menos complejo de administrar, Linkerd debe ser su elección. 
+Linkerd e Istio son mallas de servicio muy poderosas y realmente depende de sus requisitos en cuanto a cuál debe usar. Si desea algo para resolver sus problemas de malla de servicios y desea que su plano de datos sea muy rápido, requiera menos recursos y sea menos complejo de administrar, Linkerd debe ser su elección.
 
-Si desea muchas funciones y tiene un gran equipo para administrar su red de servicios y sus componentes y complejidad, puede optar por Istio. Con Istio, puede configurar fácilmente la salida y las reglas sobre el tráfico saliente, algo que también puede ser un poco complicado con Linkerd. Por supuesto, el uso de recursos y la latencia son dos factores adicionales que debe tener en cuenta al tomar esta decisión, y Linkerd es la opción preferida para ambos. 
+Si desea muchas funciones y tiene un gran equipo para administrar su red de servicios y sus componentes y complejidad, puede optar por Istio. Con Istio, puede configurar fácilmente la salida y las reglas sobre el tráfico saliente, algo que también puede ser un poco complicado con Linkerd. Por supuesto, el uso de recursos y la latencia son dos factores adicionales que debe tener en cuenta al tomar esta decisión, y Linkerd es la opción preferida para ambos.
 
 <center>
     <img src="https://external-preview.redd.it/LB_oqBdYn_7gEnP94X7JRB-vJ20BR-tLGRsZBRJDe1Y.jpg?auto=webp&s=3775420e6d1c8d7750f417caa8d387445c7c73b1" alt="versus">
@@ -46,31 +46,31 @@ Por otro lado, también existen desventajas relacionadas con la implantación de
 Asumiendo que existen los problemas descritos por James Glosling, en los sistemas distribuidos, ¿cómo debemos atacarlos y en qué nos puede ayudar un service mesh?
 
  - **La red no es robusta ni confiable**. Como ingenieros o arquitectos de software necesitamos estar preparados para lidiar con estos escenarios, introduciendo suficiente redundancia en el sistema en el lado del servidor, pero también en el lado del cliente se necesita añadir mecanismos de reintentos para poder manejar problemas de red transitorios.
- 
+
 
 - **La latencia es alta**. Patrones como circuit breaker tienen como objetivo manejar escenarios de latencias, encapsulando la llamada a un servicio remoto en un objeto que realiza un seguimiento de fallos, de tal forma que, si existen fallos, no se invocará más al servicio externo, y se devuelve instantáneamente un error al cliente. Si no se tienen en cuenta este tipo de consideraciones, estos fallos pueden tener un efecto cascada en el ecosistema completo.
- 
+
 
 - **El ancho de banda es finito**. Para superar situaciones como las del crecimiento de servicios, se hace necesario que las aplicaciones tengan un mecanismo de cuotas de alojamiento y trazabilidad de su consumo. Un crecimiento de microservicios también puede crear problemas de saturación en los balanceadores de carga y así degradar su rendimiento. Insertar balanceo de carga en el lado del cliente suele ser un buen enfoque para afrontar situaciones similares.
- 
+
 
 - **La red no es segura**. En arquitecturas de microservicios, cada uno de los equipos de desarrollo debe responsabilizarse de la seguridad. La comunicación entre microservicios necesita ser controlada. La autenticación a nivel de servicio es imprescindible para filtrar conexiones desconocidas.
- 
+
 
 - **La topología cambia**. Como ya comentamos, un simple escalado horizontal en un servicio puede cambiar flujos de tráfico e insertar fallos inesperados. Un sistema de descubrimiento de servicios puede solucionar este tipo de problemas en gran medida.
- 
+
 
 - **Hay varios administradores del sistema**. Para tener éxito en este aspecto se necesita un acceso basado en roles o RBAC.
- 
+
 
 - **El coste de transporte no es cero**. La transmisión de datos puede incurrir también en costes. Los datos deben ser serializados entre extremos. Protocolos como SOAP/XML son altamente ineficientes, JSON se considera mejor elección, pero protocolos binarios como buffers de protocolo, independientes del lenguaje han mejorado JSON. Considerando que el intercambio de información ocurre entre aplicaciones, es preferible usar un protocolo binario para el ecosistema completo.
- 
+
 
 - **La red es heterogénea**. Una malla de servicio nos permite desacoplar la infraestructura del código de la aplicación. También simplifica la topología de red subyacente, ya que la red solo proporciona la conexión física. Todos los firewalls, balanceadores de carga y subredes se pueden eliminar, dado que no quieren controlar ninguna interacción de servicio.
 
 ### Instalando Istio
 
-Para la instalacion de Istio se ha seguido la guia de su sitio web [Getting Started](https://istio.io/latest/docs/setup/getting-started/). 
+Para la instalacion de Istio se ha seguido la guia de su sitio web [Getting Started](https://istio.io/latest/docs/setup/getting-started/).
 
 > Presentan diversas situaciones y configuraciones dependiendo del problema en cuestion. [Labs](https://istio.io/latest/docs/tasks/traffic-management/)
 
@@ -78,7 +78,7 @@ Esta pequeña demostración se puede llevar a cabo localmente a través de Docke
 
 ```bash
 lucho@buzz:~$ curl -L https://istio.io/downloadIstio | sh - # Get Istio
-lucho@buzz:~$ cd istio-1.15.0 
+lucho@buzz:~$ cd istio-1.15.0
 lucho@buzz:~/istio-1.15.0$ export PATH=$PWD/bin:$PATH
 lucho@buzz:~/istio-1.15.0$ istioctl install --set profile=demo -y
 ✔ Istio core installed
@@ -185,5 +185,5 @@ En dicho ejemplo, se presentan varios microservicios que se comunican entre ello
     <img src="https://miro.medium.com/max/2160/1*zyBWiRRJ5UYcGIg1nWuWrA.png" alt="demo">
     <br>
     <hr>
-    <img src="https://raw.githubusercontent.com/Lucho00Cuba/lucho00cuba.github.io/main/assets/images/k8s/istio.gif" alt="kiali">
+    <img src="https://raw.githubusercontent.com/lucho00cuba/lucho00cuba.github.io/main/assets/images/k8s/istio.gif" alt="kiali">
 </center>

@@ -1,7 +1,7 @@
 const FAVICON = '/icon.png'
-const BASE_URL = 'https://blog.justme.ovh'
+const BASE_URL = 'https://lucho00cuba.es'
 const SITE_INFO = {
-  title: 'JustMe',
+  title: 'lucho00cuba',
   author: 'Xi Chong Ji An',
   language: 'en-US',
   description: 'A blog template based on Astro',
@@ -24,12 +24,12 @@ const DEFAULT_FRONTMATTER = {
   }
 }
 const SIDEBAR_SETTINGS = {
-  name: "JustMe",
+  name: "lucho00cuba",
   avatar: '/profile.png',
 }
 const ASIDE_CARDS = {
   info: {
-    name: "JustMe",
+    name: "lucho00cuba",
     link: '/',
     avatar: '/profile.png',
     descriptionLines: [
@@ -136,11 +136,12 @@ export const FRIEND_LINK = {
   siteshotPrefix: 'https://image.thum.io/get/width/400/crop/800/'
 }
 
-//======================================
-;
-import packageJson from '../package.json'
+  //======================================
+  ;
 import type { Format } from 'badge-maker'
-import friend_link_groups from './config.links'
 import moment from 'moment'
+import packageJson from '../package.json'
+import friend_link_groups from './config.links'
 moment.locale(SITE_INFO.language)
-export { FAVICON, BASE_URL, SITE_INFO, POST_PGAE_SIZE, DEFAULT_FRONTMATTER, NAV_ITEMS, FOOTER, ASIDE_CARDS, SIDEBAR_SETTINGS }
+export { ASIDE_CARDS, BASE_URL, DEFAULT_FRONTMATTER, FAVICON, FOOTER, NAV_ITEMS, POST_PGAE_SIZE, SIDEBAR_SETTINGS, SITE_INFO }
+
