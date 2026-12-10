@@ -2,51 +2,53 @@
   "name": "blog",
   "type": "module",
   "version": "1.0.3",
+  "engines": {
+    "node": ">=24.24.0 <25"
+  },
+  "packageManager": "pnpm@11.22.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^6.0.1",
-    "@astrojs/mdx": "^4.0.5",
-    "@astrojs/rss": "^4.0.11",
-    "@astrojs/sitemap": "^3.2.1",
-    "astro": "^5.1.6",
-    "astro-pagefind": "^1.7.0",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "astro-pagefind": "^2.0.1",
     "crypto-js": "^4.2.0",
     "typed.js": "^2.1.0"
   },
   "devDependencies": {
-    "@expressive-code/plugin-collapsible-sections": "^0.38.3",
-    "@expressive-code/plugin-frames": "^0.38.3",
-    "@expressive-code/plugin-line-numbers": "^0.38.3",
-    "@iconify-json/mdi": "^1.2.1",
-    "@types/crypto-js": "^4",
-    "@types/sanitize-html": "^2",
-    "@unocss/reset": "^0.65.2",
-    "astro-expressive-code": "^0.38.3",
-    "astro-icon": "1.1.5",
+    "@astrojs/check": "^0.9.12",
+    "@expressive-code/plugin-collapsible-sections": "^0.44.4",
+    "@expressive-code/plugin-frames": "^0.44.4",
+    "@expressive-code/plugin-line-numbers": "^0.44.4",
+    "@iconify-json/mdi": "^1.2.3",
+    "@types/crypto-js": "^4.2.2",
+    "@types/sanitize-html": "^2.16.2",
+    "@unocss/astro": "66.14.0",
+    "@unocss/reset": "^66.14.0",
+    "astro-expressive-code": "^0.44.4",
+    "astro-icon": "1.2.0",
     "badge-maker": "^4.1.0",
     "feed": "^4.2.2",
-    "gray-matter": "^4.0.3",
-    "mdast-util-directive": "^3.0.0",
-    "mdast-util-to-hast": "^13.2.0",
-    "moment": "^2.30.1",
+    "mdast-util-directive": "^3.2.1",
+    "mdast-util-to-hast": "^13.2.2",
+    "moment": "^2.31.0",
     "reading-time": "^1.5.0",
-    "remark-directive": "^3.0.0",
-    "remark-markmap": "^1.0.5",
-    "sanitize-html": "^2.14.0",
-    "sass": "^1.83.0",
-    "unist-util-visit": "^5.0.0",
-    "unocss": "^0.65.2",
+    "remark-directive": "^3.0.1",
+    "remark-markmap": "^1.1.5",
+    "sanitize-html": "^2.18.2",
+    "sass": "^1.109.0",
+    "typescript": "^6.0.3",
+    "unist-util-visit": "^5.2.0",
+    "unocss": "^66.14.0",
     "unocss-preset-theme": "^0.14.1",
-    "xmlbuilder2": "^3.1.1"
-  },
-  "pnpm": {
-    "overrides": {
-      "esbuild": "0.24.0"
-    }
+    "xmlbuilder2": "^5.0.0"
   }
 }

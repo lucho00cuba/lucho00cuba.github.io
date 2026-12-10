@@ -10,9 +10,11 @@ const { id } = Astro.props
 
 <div
   id={id}
+  inert
   class="drawer fixed top-0 right-0 h-full bg-global shadow-lg transform translate-x-full transition-transform z-50 duration-300"
   class:list={Astro.props.class}
 >
+  <button type="button" class="drawer-close" aria-label="Close navigation">×</button>
   <slot />
 </div>
 
@@ -22,12 +24,17 @@ const { id } = Astro.props
     .forEach((drawer) => {
       const mask = document.getElementById(drawer.id + '-mask')!
       drawer.show = () => {
+        drawer.inert = false
         mask.style.display = 'block'
         mask.style.opacity = '0.6'
         drawer.style.transform = 'translateX(0)'
+        drawer.querySelector<HTMLButtonElement>('.drawer-close')?.focus()
         drawer.dispatchEvent(new Event("show"))
       }
       drawer.hide = () => {
+        if (drawer.inert) return
+        drawer.inert = true
+        document.querySelector<HTMLButtonElement>(`[aria-controls="${drawer.id}"]`)?.focus()
         drawer.style.transform = 'translateX(100%)'
         mask.style.opacity = '0'
         setTimeout(() => {
@@ -36,5 +43,7 @@ const { id } = Astro.props
         }, 300)
       }
       mask.onclick = () => drawer.hide()
+      drawer.querySelector<HTMLButtonElement>('.drawer-close')?.addEventListener('click', () => drawer.hide())
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !drawer.inert) drawer.hide() })
     })
 </script>

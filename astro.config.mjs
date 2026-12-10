@@ -5,6 +5,7 @@ import unocss from 'unocss/astro'
 import icon from "astro-icon";
 import pagefind from "astro-pagefind";
 import expressiveCode from 'astro-expressive-code';
+import { unified } from '@astrojs/markdown-remark';
 import { BASE_URL } from './src/config'
 import { remarkPlugins, rehypePlugins } from './plugins';
 
@@ -15,12 +16,11 @@ export default defineConfig({
     expressiveCode(),
     mdx(),
     sitemap({ filter: page => ['/tags/','/categories/'].map(PATH=>page.startsWith(BASE_URL+PATH)).includes(false) }),
-    unocss({ injectReset: true, configFile: '/uno.config.ts' }),
+    unocss({ injectReset: true }),
     icon(),
     pagefind(),
   ],
   markdown: {
-    remarkPlugins,
-    rehypePlugins
+    processor: unified({ remarkPlugins, rehypePlugins })
   }
 });

@@ -22,8 +22,6 @@ const getIcon = (text:string, style: any) => {
   // handle
   let [ name, color, backgroundColor ] = text.split(',')
   
-  const is = (...s:string[]) => s.includes(name.split(':')[0])
-
   enhance && Object.assign(style, {
     border: `solid 1px ${color||style.color}`,
     borderRadius:'8px',

@@ -1,5 +1,6 @@
 import { glob } from 'astro/loaders'
-import { defineCollection, z } from 'astro:content'
+import { defineCollection } from 'astro:content'
+import { z } from 'astro/zod'
 import { DEFAULT_FRONTMATTER as d } from '@/config'
 
 const posts = defineCollection({
@@ -18,7 +19,7 @@ const posts = defineCollection({
     encrypt: z.object({
       description: z.string().default(d.encrypt.description),
       placeholder: z.string().default(d.encrypt.placeholder),
-    }).default({}),
+    }).prefault({}),
     bodyJoin: z.string().array().optional()
   }),
 })

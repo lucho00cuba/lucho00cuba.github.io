@@ -1,6 +1,6 @@
 ---
 title: "Run AWS Locally"
-titleIcon: https://raw.githubusercontent.com/localstack/branding/refs/heads/main/Web%20Logos%20(RGB)/SVG/Icon/localstack-logo-icon-color.svg
+titleIcon: /assets/post-icons/localstack.svg
 titleColor: "#0998DF"
 publishDate: '2025-02-19'
 updatedDate: '2025-02-19'
@@ -16,7 +16,7 @@ When developing and testing cloud-native applications, using AWS services can be
 
 LocalStack is an excellent solution for this.  After all, the last thing you want is to set up an AWS environment to hone your skills, only to accidentally incur unexpectedly high costs due to unfamiliarity with pricing plans or a lack of budget alerts.
 
-<img src="/need-aws.png" alt="LocalStack" style="border-radius: 10px; margin: 20px; display: block; margin-left: auto; margin-right: auto;" width="500px">
+<img src="/assets/post-images/need-aws.png" alt="LocalStack" style="border-radius: 10px; margin: 20px; display: block; margin-left: auto; margin-right: auto;" width="500px">
 
 This post will introduce LocalStack, covering its key benefits, installation process, and usage via the CLI.
 

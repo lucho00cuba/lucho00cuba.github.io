@@ -1,6 +1,6 @@
 .markdown-standard {
-  font-size: 14px;
-  line-height: 2.4;
+  font-size: 16px;
+  line-height: 1.8;
   & {
     --table-border-color: #ccc;
     --table-thead-bg-color: #f5f6f8;
@@ -38,12 +38,7 @@
 
   p {
     margin: .6em 0;
-    display: inline;
-    clear: both;
-    &::after {
-      content: "\A";
-      white-space: pre;
-    }
+    display: block;
   }
 
   blockquote {

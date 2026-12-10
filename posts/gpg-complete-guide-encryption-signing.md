@@ -1,6 +1,6 @@
 ---
 title: "GPG: A Complete Guide to Key Generation, Encryption, and Signing"
-titleIcon: https://portapps.io/img/app/gnupg.png
+titleIcon: /assets/post-icons/gnupg.png
 titleColor: "#0998df,#e3e3e3"
 publishDate: "2025-05-16"
 updatedDate: "2025-05-16"

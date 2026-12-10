@@ -1,6 +1,6 @@
 ---
 title: "IaC with LocalStack: Terraform & CloudFormation"
-titleIcon: https://raw.githubusercontent.com/localstack/branding/refs/heads/main/Web%20Logos%20(RGB)/SVG/Icon/localstack-logo-icon-color.svg
+titleIcon: /assets/post-icons/localstack.svg
 # titleColor: "#0998DF"
 titleColor: "#6ad2e3,#6e9bfa,#6f56e4"
 publishDate: '2025-02-21'

@@ -12,7 +12,7 @@ export const GET = async (context: APIContext) => {
     description: SITE_INFO.description,
     link: BASE_URL,
     language: SITE_INFO.language,
-    favicon: BASE_URL + '/icon.png',
+    favicon: BASE_URL + '/assets/icon.png',
     copyright: `© ${SITE_INFO.startYear} - ${SITE_INFO.endYear} By ${SITE_INFO.author}.`,
     feedLinks: {
       rss: BASE_URL + '/rss.xml',

@@ -1,6 +1,6 @@
 ---
 title: 'Markmap Example'
-titleIcon: https://markmap.js.org/favicon.png
+titleIcon: /assets/post-icons/markmap.png
 titleColor: '#D19028|#F8E71C'
 publishDate: '2025-02-18'
 updatedDate: '2025-02-18'

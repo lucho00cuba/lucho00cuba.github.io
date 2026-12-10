@@ -1,6 +1,6 @@
 ---
 title: "Terraform: Building AWS Resources Locally"
-titleIcon: https://user-images.githubusercontent.com/31406378/108641411-f9374f00-7496-11eb-82a7-0fa2a9cc5f93.png
+titleIcon: /assets/post-icons/terraform.png
 titleColor: "#5447e4,#3643ad,#0e51d6"
 publishDate: "2025-02-23"
 updatedDate: "2025-02-23"

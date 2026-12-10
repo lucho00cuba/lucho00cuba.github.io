@@ -1,16 +1,16 @@
-const FAVICON = '/icon.png'
+const FAVICON = '/assets/icon.png'
 const BASE_URL = 'https://lucho00cuba.es'
 const SITE_INFO = {
   title: 'lucho00cuba',
-  author: 'Xi Chong Ji An',
+  author: 'lucho00cuba',
   language: 'en-US',
-  description: 'A blog template based on Astro',
+  description: 'Notes on infrastructure, automation and software development.',
   startYear: 2024,
   endYear: new Date().getFullYear(),
   email: 'coderxi@qq.com',
   baseUrl: BASE_URL + '/',
-  avatarUrl: BASE_URL + '/icon.png',
-  siteshotUrl: BASE_URL + '/icon.png',
+  avatarUrl: BASE_URL + '/assets/icon.png',
+  siteshotUrl: BASE_URL + '/assets/icon.png',
 }
 const POST_PGAE_SIZE = 5
 const DEFAULT_FRONTMATTER = {
@@ -25,13 +25,13 @@ const DEFAULT_FRONTMATTER = {
 }
 const SIDEBAR_SETTINGS = {
   name: "lucho00cuba",
-  avatar: '/profile.png',
+  avatar: '/assets/profile.png',
 }
 const ASIDE_CARDS = {
   info: {
     name: "lucho00cuba",
     link: '/',
-    avatar: '/profile.png',
+    avatar: '/assets/profile.png',
     descriptionLines: [
       "Automating infrastructure",
       "Infrastructure as code",
@@ -130,18 +130,11 @@ const FOOTER = {
   ] satisfies Format[][]
 }
 
-export const FRIEND_LINK = {
-  info: SITE_INFO,
-  groups: friend_link_groups,
-  siteshotPrefix: 'https://image.thum.io/get/width/400/crop/800/'
-}
-
   //======================================
   ;
 import type { Format } from 'badge-maker'
 import moment from 'moment'
 import packageJson from '../package.json'
-import friend_link_groups from './config.links'
 moment.locale(SITE_INFO.language)
 export { ASIDE_CARDS, BASE_URL, DEFAULT_FRONTMATTER, FAVICON, FOOTER, NAV_ITEMS, POST_PGAE_SIZE, SIDEBAR_SETTINGS, SITE_INFO }
 

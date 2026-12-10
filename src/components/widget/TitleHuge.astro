@@ -1,5 +1,5 @@
 ---
-import { ensureTitleIcon, titleColor2gcTextstyleVars } from '@/utils'
+import { ensureTitleIcon } from '@/utils'
 import TitleIcon from './TitleIcon.astro'
 import If from '@/components/atomic/If.astro'
 
@@ -15,7 +15,6 @@ const {
   id,
   title,
   titleIcon,
-  titleColor,
   titleShow = true,
   titleIconOff,
 } = Astro.props
@@ -27,5 +26,5 @@ const {
       <TitleIcon {...ensureTitleIcon(titleIcon)}/>
     </span>
   </If>
-  <span class="gc-text" style={titleColor2gcTextstyleVars(titleColor)}>{title}</span>
+  <span class="page-title">{title}</span>
 </h1>

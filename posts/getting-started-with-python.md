@@ -1,6 +1,6 @@
 ---
 title: "Getting Started with Python"
-titleIcon: https://icon-library.com/images/python-icon/python-icon-1.jpg
+titleIcon: /assets/post-icons/python.svg
 # titleColor: "#635fc8,#e3e3e3,#0998df"
 titleColor: "#635fc8,#e3e3e3"
 publishDate: '2025-02-25'

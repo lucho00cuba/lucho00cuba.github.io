@@ -11,7 +11,7 @@ title: 'About'
 titleShow: false
 ---
 
-import { readFileSync, readFileWeb } from '@/utils'
+import { readFileWeb } from '@/utils'
 import Markdown from '@/components/atomic/Markdown.astro'
 
 <Markdown render set:html={await readFileWeb('https://raw.githubusercontent.com/lucho00cuba/lucho00cuba/main/README.md')}/>

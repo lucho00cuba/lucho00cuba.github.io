@@ -1,4 +1,4 @@
-import { lightTheme, darkTheme } from "uno.config";
+import { lightTheme, darkTheme } from '../../uno.config';
 
 /**
  * 扁平化 key
