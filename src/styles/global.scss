@@ -57,6 +57,15 @@ body { line-height: 1.6; }
 .markdown-standard h2, .markdown-standard h3 { line-height: 1.3; margin: 1.5em 0 .5em; }
 .markdown-standard p { margin: 1em 0; }
 .markdown-standard img { max-width: 100%; height: auto; }
+.about-profile .markdown-standard { min-width: 0; overflow-wrap: anywhere; }
+.about-profile .markdown-standard div[style*="display: flex"],
+.about-profile .markdown-standard h2[style*="display: flex"] { flex-wrap: wrap; }
+.about-profile .markdown-standard img { max-width: 100%; height: auto; }
+.about-profile .markdown-standard img[align="right"] { margin: 0 0 1rem 1rem !important; }
+.about-profile .markdown-standard h3:empty { display: none; }
+@media (max-width: 600px) {
+  .about-profile .markdown-standard img[align="right"] { float: none; display: block; margin: 1rem 0 !important; }
+}
 a:focus-visible, button:focus-visible { outline: 3px solid #6b9ed4; outline-offset: 3px; }
 #drawer-sidebar-ctrl, .theme-icon { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .theme-icon [data-icon] { position: static !important; }
