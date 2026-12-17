@@ -41,7 +41,7 @@
     "mdast-util-to-hast": "^13.2.2",
     "moment": "^2.31.0",
     "reading-time": "^1.5.0",
-    "remark-directive": "^3.0.1",
+    "remark-directive": "^4.0.0",
     "remark-markmap": "^1.1.5",
     "sanitize-html": "^2.18.2",
     "sass": "^1.109.0",
