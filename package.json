@@ -49,6 +49,6 @@
     "unist-util-visit": "^5.2.0",
     "unocss": "^66.14.0",
     "unocss-preset-theme": "^0.14.1",
-    "xmlbuilder2": "^5.0.0"
+    "xmlbuilder2": "^5.1.1"
   }
 }

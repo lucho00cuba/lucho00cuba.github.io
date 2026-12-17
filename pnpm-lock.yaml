@@ -109,8 +109,8 @@ importers:
         specifier: ^0.14.1
         version: 0.14.1(@unocss/core@66.14.0)
       xmlbuilder2:
-        specifier: ^5.0.0
-        version: 5.0.0
+        specifier: ^5.1.1
+        version: 5.1.1
 
 packages:
 
@@ -789,8 +789,8 @@ packages:
   '@nodable/entities@3.1.0':
     resolution: {integrity: sha512-LsS/DjHr+uDM647Gru/cA8+J3a3HfhttwCKLyuoyN7yXTFCxKBtSgMQBvrW9yNPa2/zDRUNuGPaH5QUFoa4arQ==}
 
-  '@oozcitak/dom@4.0.0':
-    resolution: {integrity: sha512-WRSdWhf8/9Do92M0BM4YJscvLcUGQnMGEJzGGLh33QmMCFDrT92R4hQzfu07fswvD3QD9a+cXOxyVEcpOERRfA==}
+  '@oozcitak/dom@5.2.1':
+    resolution: {integrity: sha512-r4kcFzwszxE8fJBnryNaIwglqVicBGzF71QcXiScSCL4EQhBdU0avOnncFFESyKHsBIgl0LwSmi/COK3wXTdPg==}
     engines: {node: '>=22.0'}
 
   '@oozcitak/infra@4.0.0':
@@ -3591,8 +3591,8 @@ packages:
     resolution: {integrity: sha512-EJ9yNAfjrIz2z7chbVlj4CD3HkPxXNPD6U6LzhKEfIFlRmEHtl7CN6C0qdPGL4hplTuj2wePPgIZN8aklE/2Og==}
     engines: {node: '>=16.0.0'}
 
-  xmlbuilder2@5.0.0:
-    resolution: {integrity: sha512-kMxoRddrHHBQfKm1Tk7Ig7xikNcSChCqZoJE/su0dPyxK/e0pL7vOfHbGBKKDHONaYnLnityU2ChKvOxB1RrUQ==}
+  xmlbuilder2@5.1.1:
+    resolution: {integrity: sha512-iJhvJvZayEJwF+LHzEIfRlnJ7o3LoU3kSYivS5yBXMsK4UZQagrk6sY77l74Nv3q9PXR98dHMeGadASyd++P7A==}
     engines: {node: '>=22.0'}
 
   xxhash-wasm@1.1.0:
@@ -4289,7 +4289,7 @@ snapshots:
 
   '@nodable/entities@3.1.0': {}
 
-  '@oozcitak/dom@4.0.0':
+  '@oozcitak/dom@5.2.1':
     dependencies:
       '@oozcitak/infra': 4.0.0
       '@oozcitak/url': 5.0.0
@@ -7532,9 +7532,9 @@ snapshots:
 
   xml-naming@0.3.1: {}
 
-  xmlbuilder2@5.0.0:
+  xmlbuilder2@5.1.1:
     dependencies:
-      '@oozcitak/dom': 4.0.0
+      '@oozcitak/dom': 5.2.1
       '@oozcitak/infra': 4.0.0
       '@oozcitak/url': 5.0.0
       '@oozcitak/util': 12.0.0
