@@ -21,7 +21,7 @@
     "astro": "^7.4.14",
     "astro-pagefind": "^2.0.1",
     "crypto-js": "^4.2.0",
-    "typed.js": "^2.1.0"
+    "typed.js": "^3.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
