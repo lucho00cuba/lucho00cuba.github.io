@@ -2,6 +2,18 @@
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { Icon } from 'astro-icon/components'
 import { projects, resourceGroups } from '@/config.links'
+const topics = ['Kubernetes', 'Terraform', 'Go', 'Python', 'Rust', 'Cloud']
+const resourceTopics = (resource: { name: string; description: string; type: string }) => {
+  const text = `${resource.name} ${resource.description} ${resource.type}`.toLowerCase()
+  return topics.filter(topic => new RegExp(`\\b${topic.toLowerCase()}\\b`).test(text))
+}
+const resourceFormat = (type: string) => {
+  const value = type.toLowerCase()
+  if (value.includes('book')) return 'book'
+  if (value.includes('course') || value.includes('tutorial')) return 'course'
+  if (value.includes('guide')) return 'guide'
+  return 'documentation'
+}
 ---
 
 <BaseLayout subtitle="Links & Projects" asideOff>
@@ -27,13 +39,19 @@ import { projects, resourceGroups } from '@/config.links'
     </section>
     <section aria-labelledby="resources-title">
       <div class="section-heading"><h2 id="resources-title">Resources</h2><p>Books, courses and references to keep close at hand.</p></div>
+      <div class="resource-filters" aria-label="Filter resources">
+        <label>Topic <select id="resource-topic"><option value="">All topics</option>{topics.map(topic => <option value={topic}>{topic}</option>)}</select></label>
+        <label>Format <select id="resource-format"><option value="">All formats</option><option value="book">Books</option><option value="course">Courses & tutorials</option><option value="guide">Guides</option><option value="documentation">Documentation</option></select></label>
+        <label>Access <select id="resource-access"><option value="">All resources</option><option value="free">Free online</option><option value="commercial">Commercial</option><option value="partial">Partial access</option></select></label>
+      </div>
+      <p class="filter-status" aria-live="polite"></p>
       {resourceGroups.map(group => (
         <div class="resource-group">
           <h3 class="resource-heading"><Icon name={group.icon} aria-hidden="true"/> {group.name}</h3>
           <div class="links-grid">
             {group.links.map(resource => (
-              <a class="link-tile" href={resource.url} target="_blank" rel="noopener noreferrer">
-                <span class="link-copy"><span class="resource-type">{resource.type}</span><strong>{resource.name}</strong><span>{resource.description}</span></span>
+              <a class="link-tile" data-topics={resourceTopics(resource).join(',')} data-format={resourceFormat(resource.type)} data-access={resource.description.includes('Commercial book') ? 'commercial' : resource.description.includes('Selected chapters') ? 'partial' : 'free'} href={resource.url} target="_blank" rel="noopener noreferrer">
+                <span class="link-copy"><span class="resource-type">{resource.type} · {resource.description.includes('Commercial book') ? 'Commercial' : resource.description.includes('Selected chapters') ? 'Partial access' : 'Free online'}</span><strong>{resource.name}</strong><span>{resource.description}</span></span>
                 <Icon class="link-arrow" name="mdi:arrow-top-right" aria-hidden="true"/>
               </a>
             ))}
@@ -43,6 +61,25 @@ import { projects, resourceGroups } from '@/config.links'
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  const topic = document.querySelector<HTMLSelectElement>('#resource-topic')!
+  const format = document.querySelector<HTMLSelectElement>('#resource-format')!
+  const access = document.querySelector<HTMLSelectElement>('#resource-access')!
+  const items = [...document.querySelectorAll<HTMLElement>('.link-tile[data-topics]')]
+  const status = document.querySelector<HTMLElement>('.filter-status')!
+  function filterResources() {
+    let count = 0
+    for (const item of items) {
+      const visible = (!topic.value || item.dataset.topics?.split(',').includes(topic.value)) && (!format.value || item.dataset.format === format.value) && (!access.value || item.dataset.access === access.value)
+      item.hidden = !visible
+      if (visible) count++
+    }
+    document.querySelectorAll<HTMLElement>('.resource-group').forEach(group => { group.hidden = !group.querySelector('.link-tile:not([hidden])') })
+    status.textContent = `${count} ${count === 1 ? 'resource' : 'resources'} shown`
+  }
+  for (const select of [topic, format, access]) select.addEventListener('change', filterResources)
+</script>
 
 <style>
   .links-page { max-width: 1000px; margin: 0 auto; padding: 1rem 0 3rem; }
@@ -59,6 +96,11 @@ import { projects, resourceGroups } from '@/config.links'
   .link-tile:hover, .project-tile:hover { border-color: var(--colors-gradientBlue-middle); transform: translateY(-2px); box-shadow: 0 8px 24px #20365012; }
   .link-tile { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; }
   .resource-group + .resource-group { margin-top: 2rem; }
+  .resource-filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: .75rem; }
+  .resource-filters label { display: grid; gap: .25rem; color: var(--colors-textDesc); font-size: .8rem; font-weight: 600; }
+  .resource-filters select { min-height: 44px; padding: .5rem; border: 1px solid var(--colors-linePrim); border-radius: 8px; background: var(--colors-normal); color: var(--colors-textPrim); }
+  .filter-status { color: var(--colors-textDesc); font-size: .85rem; margin-bottom: .75rem; }
+  .link-tile[hidden], .resource-group[hidden] { display: none; }
   .resource-heading { display: flex; align-items: center; gap: .5rem; font-size: 1.05rem; margin: 0 0 .75rem; }
   .link-copy .resource-type { color: var(--colors-gradientBlue-middle); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
   .link-copy { flex: 1; min-width: 0; display: grid; gap: .15rem; }

@@ -9,6 +9,7 @@ import { ensuredCard, type EnsuredCardParams } from '@/components/AsideCards'
 import { Icon } from 'astro-icon/components'
 import Drawer from '@/components/widget/Drawer.astro'
 import SideBar from '@/components/SideBar.astro'
+import SearchDialog from '@/components/widget/SearchDialog.astro'
 const { language: lang, title: deafultTitle } = SITE_INFO
 
 type Props = {
@@ -62,6 +63,7 @@ const {
       <SideBar/>
     </Drawer>
   </header>
+  <SearchDialog />
   <main class="site-main wfull flex-1 max-w-screen-xl mx-auto my8 flex">
     <If condition={asideOff}>
       <div class="wfull animate-move-up" data-pagefind-body>

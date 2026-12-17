@@ -14,6 +14,7 @@ type PostDataExtra = {
   publishDateFormatString: string,
   updatedDateISOString: string,
   updatedDateFormatString: string,
+  lastKnownDate?: Date,
   readingTimeWords: number,
   readingTimeHumanizeText: string,
   categoriesItems: { depth: number; name: string; path: string; } [],
@@ -43,6 +44,7 @@ const sort = (posts: Post[]) => posts.sort(({data:a}, {data:b}) => {
 })
 
 const posts = sort(await Promise.all((await getCollection("posts") as Post[]).map(async post => {
+  post.data.lastKnownDate = post.data.updatedDate || post.data.publishDate
   post.data.bodyJoinHtml = post.data.bodyJoin ? (await Promise.all(post.data.bodyJoin.map(readFileSync).map(async content => markdown2html(content)))).join('\n') : ''
   
   const fileStat = await fs.promises.stat(post.filePath!)
@@ -104,19 +106,11 @@ const tagsWithPostCount = posts.filter(post=>post.data.tags).map(post=>post.data
   return accumulator;
 }, {} as {[key: string]: number})
 
-const postsStatistics = {
-  count : posts.length,
-  readingTimeWordsSum : posts.reduce((accumulator, post) => accumulator + post.data.readingTimeWords, 0),
-  tagsCount : Object.keys(tagsWithPostCount).length,
-  categoriesCount : new Set(posts.map(({data})=>data.categoriesItems).flat().map(({path})=>path)).size
-}
-
 export default posts
 export {
   sort,
   type Post,
   type CategoryItemWithSubcategories,
   categoryItemsWithSubcategories,
-  tagsWithPostCount,
-  postsStatistics
+  tagsWithPostCount
 }

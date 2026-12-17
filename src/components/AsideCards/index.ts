@@ -5,8 +5,6 @@ import CardCategroies from './CardCategroies.astro'
 import CardTagCloud from './CardTagCloud.astro'
 import CardTableOfContents from './CardTableOfContents.astro'
 import CardMarkdown from './CardMarkdown.astro'
-import CardToolbar from './CardToolbar.astro'
-import CardSiteInfo from './CardSiteInfo.astro'
 type Card = (_props: any) => any
 const cards = {
   CardBase,
@@ -15,9 +13,7 @@ const cards = {
   CardCategroies,
   CardTagCloud,
   CardTableOfContents,
-  CardMarkdown,
-  CardToolbar,
-  CardSiteInfo
+  CardMarkdown
 }
 type CardName =
   | 'CardBase'
@@ -27,8 +23,6 @@ type CardName =
   | 'CardTagCloud'
   | 'CardTableOfContents'
   | 'CardMarkdown'
-  | 'CardToolbar'
-  | 'CardSiteInfo'
 
 const getCardByName = (name: string|CardName) => {
   const cardNameAllow = Object.keys(cards)
@@ -56,5 +50,3 @@ export const ensuredCard = (p: EnsuredCardParams) => {
   }
   return [card, props] as [Card, any]
 }
-
-export default cards

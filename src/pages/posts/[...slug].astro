@@ -16,15 +16,22 @@ export const getStaticPaths = async () =>
 type Props = Post
 
 const post = Astro.props
-const { title, titleColor, titleIcon } = post.data
+const { title, titleIcon } = post.data
 const { Content, headings } = await render(post)
+const related = posts.filter(candidate => candidate.id !== post.id && !candidate.data.password)
+  .map(candidate => ({ post: candidate, score: (candidate.data.tags || []).filter(tag => (post.data.tags || []).some(own => own.toLowerCase() === tag.toLowerCase())).length * 2 + (candidate.data.categories.at(-1) === post.data.categories.at(-1) ? 1 : 0) }))
+  .filter(candidate => candidate.score > 0).sort((a, b) => b.score - a.score).slice(0, 3)
+const isOld = post.data.lastKnownDate && Date.now() - post.data.lastKnownDate.getTime() > 2 * 365.25 * 24 * 60 * 60 * 1000
 ---
 
-<PageLayout {title} {titleColor} {titleIcon} asideCards={[['CardTableOfContents',{title,headings}],'CardRecentPost','CardToolbar']}>
+<PageLayout {title} {titleIcon} description={post.data.description} image={'/og/' + post.id + '.png'} asideCards={[['CardTableOfContents',{title,headings}],'CardRecentPost']}>
+  <span hidden data-pagefind-filter="type:post"></span>
+  {headings.length > 0 && !post.data.password && <details class="mobile-toc" data-pagefind-ignore><summary>On this page</summary><nav aria-label="Table of contents"><ol>{headings.map(heading => <li class:list={[`depth-${heading.depth}`]}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav></details>}
   <hr>
   <div class="my3">
     <PostMeta post={post}/>
   </div>
+  {isOld && <p class="post-age-note">This article dates from {post.data.lastKnownDate!.toISOString().slice(0, 10)}; some details may have changed.</p>}
   <div class="mx2">
     <Markdown>
       <If condition={!post.data.password}>
@@ -50,4 +57,5 @@ const { Content, headings } = await render(post)
       </If>
     </Markdown>
   </div>
+  {related.length > 0 && !post.data.password && <section slot="after" class="related-posts card" data-pagefind-ignore><h2>Related articles</h2><ul>{related.map(({post: item}) => <li><a href={'/posts/' + item.id}>{item.data.title}</a><span>{item.data.readingTimeHumanizeText}</span></li>)}</ul></section>}
 </PageLayout>

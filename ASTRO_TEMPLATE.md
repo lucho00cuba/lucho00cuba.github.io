@@ -87,7 +87,7 @@ pnpm run dev
   |-------------|----------------------------------------|----------|------------------------------------|
   | title       | `'Antares Documentation'`              | **Required** | Title                           |
   | **titleIcon**   | `'/favicon.svg'`                    | Optional | Title icon                         |
-  | **titleColor**  | `'#0998DF'`                          | Optional | Title gradient color               |
+  | **titleColor**  | `'#0998DF'`                          | Optional | Legacy field; no visual effect     |
   | publishDate | `'2024-12-19'`                         | Optional | Publish date (defaults to file creation date) |
   | updatedDate | `'2024-12-19'`                         | Optional | Updated date (defaults to file modification date) |
   | tags        | `['Astro', 'TagD']`                    | Optional | Tags                               |

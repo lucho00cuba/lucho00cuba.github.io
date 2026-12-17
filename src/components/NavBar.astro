@@ -10,10 +10,13 @@ import ThemeIcon from './widget/ThemeIcon.astro'
       <h1 class="site-brand-heading text-xl font-bold">
         <a class="site-brand" href="/">{SITE_INFO.title}</a>
       </h1>
-      <div class="flex space-x-2 px4 items-center text-xl">
+      <div class="nav-theme flex items-center text-xl">
         <ThemeIcon class="active"/>
       </div>
     </div>
+    <button class="nav-search hidden lg:flex" type="button" data-search-open aria-label="Search posts">
+      <Icon name="mdi:magnify" aria-hidden="true"/><span>Search posts</span><kbd>⌘ K</kbd>
+    </button>
     <div class="hidden lg:flex space-x-4 text-1.04em">
       {NAV_ITEMS.map(navItem =>(
         <div class="nav-item group pos-relative">
@@ -35,6 +38,7 @@ import ThemeIcon from './widget/ThemeIcon.astro'
       ))}
     </div>
     <div class="lg:hidden flex text-1.04em">
+      <button class="mobile-search" type="button" data-search-open aria-label="Search posts"><Icon class="text-2xl" name="mdi:magnify" aria-hidden="true"/></button>
       <slot></slot>
     </div>
   </div>
